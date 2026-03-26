@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@algo-dojo/*": ["packages/*/src"]
+    }
+  },
+  "references": [
+    { "path": "packages/data-structures" },
+    { "path": "packages/algorithms" },
+    { "path": "packages/utils" }
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "packages/*/dist",
+    "examples/dist",
+    "my-app/dist",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
+}

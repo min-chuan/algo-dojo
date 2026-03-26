@@ -1,0 +1,63 @@
+{
+  "name": "@algo-dojo/data-structures",
+  "version": "0.1.0",
+  "description": "数据结构实现库 - 包含链表、栈、队列、树、图等常用数据结构",
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./*": {
+      "import": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.js"
+      },
+      "require": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src",
+    "clean": "rimraf dist",
+    "docs": "typedoc --out docs src"
+  },
+  "keywords": [
+    "data-structures",
+    "linked-list",
+    "stack",
+    "queue",
+    "tree",
+    "graph",
+    "algorithm",
+    "typescript"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "rimraf": "^6.0.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

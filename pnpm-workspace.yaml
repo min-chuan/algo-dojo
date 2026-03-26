@@ -1,0 +1,9 @@
+packages:
+  # 数据结构与算法的题目
+  - 'problems'
+  # 数据结构与算法的测试项目
+  - 'examples'
+  # packages/ 直接子目录中的所有包
+  - 'packages/*'
+
+linkWorkspacePackages: true

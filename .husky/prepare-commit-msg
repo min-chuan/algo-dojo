@@ -1,0 +1,4 @@
+# If the commit message is empty (not from commitizen), do nothing
+if [ -z "$2" ] || [ "$2" = "message" ]; then
+  exit 0
+fi

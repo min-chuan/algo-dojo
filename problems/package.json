@@ -1,0 +1,37 @@
+{
+  "name": "my-app",
+  "version": "1.0.0",
+  "description": "Practice application for data structures and algorithms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/**/*.ts",
+    "format": "prettier --write src/**/*.ts",
+    "practice": "tsx src/practice-problems.ts"
+  },
+  "dependencies": {
+    "@algo-dojo/data-structures": "workspace:*",
+    "@algo-dojo/algorithms": "workspace:*",
+    "@algo-dojo/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.5",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "algorithms",
+    "data-structures",
+    "typescript",
+    "practice",
+    "coding-challenges"
+  ],
+  "author": "Algo Dojo",
+  "license": "MIT"
+}

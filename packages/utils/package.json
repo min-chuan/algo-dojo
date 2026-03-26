@@ -1,0 +1,61 @@
+{
+  "name": "@algo-dojo/utils",
+  "version": "0.1.0",
+  "description": "工具函数库 - 包含类型检查、断言、数学函数等常用工具",
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./*": {
+      "import": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.js"
+      },
+      "require": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src",
+    "clean": "rimraf dist",
+    "docs": "typedoc --out docs src"
+  },
+  "keywords": [
+    "utilities",
+    "typescript",
+    "helpers",
+    "assertions",
+    "math",
+    "validation"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "rimraf": "^6.0.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

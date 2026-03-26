@@ -1,0 +1,63 @@
+{
+  "name": "@algo-dojo/algorithms",
+  "version": "0.1.0",
+  "description": "算法实现库 - 包含排序、搜索、动态规划等常用算法",
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./*": {
+      "import": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.js"
+      },
+      "require": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src",
+    "clean": "rimraf dist",
+    "docs": "typedoc --out docs src"
+  },
+  "keywords": [
+    "algorithms",
+    "sorting",
+    "searching",
+    "dynamic-programming",
+    "graph-algorithms",
+    "typescript"
+  ],
+  "dependencies": {
+    "@algo-dojo/data-structures": "workspace:*"
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

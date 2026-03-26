@@ -1,0 +1,25 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "packages/data-structures/src/index.ts",
+    "packages/algorithms/src/index.ts",
+    "packages/utils/src/index.ts"
+  ],
+  "out": "docs",
+  "name": "Algo Dojo - 数据结构与算法库",
+  "includeVersion": true,
+  "excludeExternals": true,
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "categorizeByGroup": true,
+  "categoryOrder": ["Data Structures", "Algorithms", "Utilities", "*"],
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": true
+  },
+  "theme": "default",
+  "githubPages": false,
+  "hideGenerator": true,
+  "readme": "README.md",
+  "tsconfig": "tsconfig.json"
+}
