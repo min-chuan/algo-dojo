@@ -4,6 +4,7 @@
   "description": "数据结构与算法练习道场 - 一个完整的TypeScript数据结构与算法学习项目",
   "private": true,
   "packageManager": "pnpm@10.28.2",
+  "type": "module",
   "scripts": {
     "build": "pnpm -r run build",
     "dev": "pnpm -r run dev",
@@ -19,7 +20,11 @@
     "prepare": "husky install",
     "commit": "git-cz",
     "commitlint": "commitlint --edit",
-    "lint-staged": "lint-staged"
+    "lint-staged": "lint-staged",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "version:pre": "changeset version --snapshot",
+    "changelog": "changeset status"
   },
   "keywords": [
     "algorithm",
@@ -36,8 +41,10 @@
     }
   },
   "devDependencies": {
+    "@changesets/cli": "^2.30.0",
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
+    "@eslint/js": "^9.39.4",
     "@types/node": "^22.10.6",
     "@typescript-eslint/eslint-plugin": "^8.26.0",
     "@typescript-eslint/parser": "^8.26.0",
@@ -54,6 +61,7 @@
     "tsup": "^8.3.5",
     "typedoc": "^0.26.11",
     "typescript": "^5.7.3",
+    "typescript-eslint": "^8.57.2",
     "vitest": "^4.1.1"
   },
   "engines": {

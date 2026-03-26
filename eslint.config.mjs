@@ -1,17 +1,22 @@
-const eslint = require('@eslint/js');
-const tseslint = require('typescript-eslint');
-const importPlugin = require('eslint-plugin-import');
-const prettierConfig = require('eslint-config-prettier');
+import { fileURLToPath } from 'node:url';
 
-module.exports = tseslint.config(
+import eslint from '@eslint/js';
+import prettier from 'eslint-config-prettier';
+import importPlugin from 'eslint-plugin-import';
+import tseslint from 'typescript-eslint';
+
+export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
       '**/node_modules/**',
       '**/coverage/**',
       '**/*.d.ts',
-      '**/*.js',
       '**/*.js.map',
+      '**/eslint.config.mjs',
+      // 排除配置文件，但保留 lint-staged.config.js
+      '**/commitlint.config.js',
+      '**/prevent-tsc-in-src.js',
     ],
   },
   eslint.configs.recommended,
@@ -26,7 +31,7 @@ module.exports = tseslint.config(
           './examples/tsconfig.json',
           './my-app/tsconfig.json',
         ],
-        tsconfigRootDir: __dirname,
+        tsconfigRootDir: fileURLToPath(new URL('.', import.meta.url)),
       },
     },
   },
@@ -62,8 +67,19 @@ module.exports = tseslint.config(
             './my-app/tsconfig.json',
           ],
         },
+        node: {
+          extensions: ['.js', '.jsx', '.ts', '.tsx'],
+        },
       },
     },
   },
-  prettierConfig,
+  prettier,
+  // 为配置文件添加特殊规则
+  {
+    files: ['**/vitest.config.ts', '**/tsup.config.ts', '**/lint-staged.config.js'],
+    rules: {
+      'import/no-unresolved': 'off',
+      'import/order': 'off',
+    },
+  },
 );

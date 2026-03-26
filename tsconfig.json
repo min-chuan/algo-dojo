@@ -19,6 +19,7 @@
     "examples/dist",
     "my-app/dist",
     "**/*.test.ts",
-    "**/*.spec.ts"
+    "**/*.spec.ts",
+    "eslint.config.js"
   ]
 }
